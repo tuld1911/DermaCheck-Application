@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "production": "convnext-tiny-b-v1",
+  "models": [
+    {
+      "version": "convnext-tiny-b-v1",
+      "stage": "production",
+      "run": "fitz3_convnext_tiny",
+      "checkpoint": "runs/fitz3_convnext_tiny/best.pt",
+      "sha256": "aa78d5f903e3af4b5a3c3ad74cd01783e17497ec3a755c6644ca80c650983a47",
+      "size_mb": 111.3,
+      "architecture": "convnext_tiny.fb_in22k_ft_in1k",
+      "img_size": 224,
+      "sampling": "balanced",
+      "selected_by": "macro_f1",
+      "trained_on": "Fitzpatrick17k-C (train 7 975 / val 1 139)",
+      "metrics": {
+        "accuracy": 0.8368,
+        "macro_f1": 0.7459,
+        "malignant_auroc": 0.9135,
+        "ddi_auroc": 0.5585,
+        "ddi_sensitivity": 0.5556,
+        "pad_auroc": 0.6897,
+        "pad_sensitivity": 0.6758
+      },
+      "reference": {
+        "source": "Fitzpatrick17k-C test (2280 ảnh)",
+        "n": 2280,
+        "class_share": {
+          "benign": 0.1211,
+          "malignant": 0.1522,
+          "non-neoplastic": 0.7268
+        },
+        "mean_confidence": 0.7221,
+        "uncertain_rate": 0.1377
+      },
+      "registered_at": "2026-10-25T08:34:52+00:00",
+      "notes": "Model của ứng dụng: macro-F1 cao nhất, accuracy > 80%, recall ác tính cao nhất trong các run > 80%.",
+      "promoted_at": "2026-10-25T08:34:52+00:00"
+    },
+    {
+      "version": "effnetv2s-b-v1",
+      "stage": "archived",
+      "run": "fitz3_effnetv2s",
+      "checkpoint": "runs/fitz3_effnetv2s/best.pt",
+      "sha256": "e7b09fd6c04b911ddd3fd34b342190592e88788984c4c761062a67eb50918cb8",
+      "size_mb": 81.6,
+      "architecture": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "img_size": 300,
+      "sampling": "balanced",
+      "selected_by": "macro_f1",
+      "trained_on": "Fitzpatrick17k-C (train 7 975 / val 1 139)",
+      "metrics": {
+        "accuracy": 0.7864,
+        "macro_f1": 0.6956,
+        "malignant_auroc": 0.9142,
+        "ddi_auroc": 0.5858,
+        "ddi_sensitivity": 0.6257,
+        "pad_auroc": 0.68,
+        "pad_sensitivity": 0.7557
+      },
+      "reference": {
+        "source": "Fitzpatrick17k-C test (2280 ảnh)",
+        "n": 2280,
+        "class_share": {
+          "benign": 0.1697,
+          "malignant": 0.1614,
+          "non-neoplastic": 0.6689
+        },
+        "mean_confidence": 0.6024,
+        "uncertain_rate": 0.4706
+      },
+      "registered_at": "2026-10-25T08:34:52+00:00",
+      "notes": "Accuracy 0,786 < 80% với lấy mẫu cân bằng."
+    },
+    {
+      "version": "effnet-b0-b-v1",
+      "stage": "archived",
+      "run": "fitz3_effnet_b0",
+      "checkpoint": "runs/fitz3_effnet_b0/best.pt",
+      "sha256": "d569b89a1a951508b63881e22d5c5cf27ed879e0bf9adc5625b8a01af5ec220f",
+      "size_mb": 16.3,
+      "architecture": "tf_efficientnet_b0.ns_jft_in1k",
+      "img_size": 256,
+      "sampling": "balanced",
+      "selected_by": "macro_f1",
+      "trained_on": "Fitzpatrick17k-C (train 7 975 / val 1 139)",
+      "metrics": {
+        "accuracy": 0.7553,
+        "macro_f1": 0.6701,
+        "malignant_auroc": 0.9222,
+        "ddi_auroc": 0.6378,
+        "ddi_sensitivity": 0.7018,
+        "pad_auroc": 0.6785,
+        "pad_sensitivity": 0.8549
+      },
+      "reference": {
+        "source": "Fitzpatrick17k-C test (2280 ảnh)",
+        "n": 2280,
+        "class_share": {
+          "benign": 0.2118,
+          "malignant": 0.1732,
+          "non-neoplastic": 0.6149
+        },
+        "mean_confidence": 0.5845,
+        "uncertain_rate": 0.5917
+      },
+      "registered_at": "2026-10-25T08:34:52+00:00",
+      "notes": "Nhỏ nhất (4M tham số) nhưng accuracy 0,755 với lấy mẫu cân bằng."
+    },
+    {
+      "version": "resnet50-b-v1",
+      "stage": "archived",
+      "run": "fitz3_resnet50",
+      "checkpoint": "runs/fitz3_resnet50/best.pt",
+      "sha256": "96c578805c9281aa0a012248fa9f965bb01a2c5aad46910d52c60cad35090b5a",
+      "size_mb": 94.4,
+      "architecture": "resnet50.a1_in1k",
+      "img_size": 224,
+      "sampling": "balanced",
+      "selected_by": "macro_f1",
+      "trained_on": "Fitzpatrick17k-C (train 7 975 / val 1 139)",
+      "metrics": {
+        "accuracy": 0.6768,
+        "macro_f1": 0.6067,
+        "malignant_auroc": 0.9085,
+        "ddi_auroc": 0.6214,
+        "ddi_sensitivity": 0.7778,
+        "pad_auroc": 0.7189,
+        "pad_sensitivity": 0.8871
+      },
+      "reference": {
+        "source": "Fitzpatrick17k-C test (2280 ảnh)",
+        "n": 2280,
+        "class_share": {
+          "benign": 0.2382,
+          "malignant": 0.2434,
+          "non-neoplastic": 0.5184
+        },
+        "mean_confidence": 0.5002,
+        "uncertain_rate": 0.8781
+      },
+      "registered_at": "2026-10-25T08:34:53+00:00",
+      "notes": "Mốc so sánh; accuracy 0,677, đoán ác tính quá nhiều (precision 0,48)."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Chỉ gửi vào build context những gì Dockerfile cần — không gửi dữ liệu, trọng số, DB người dùng.
+**/node_modules
+**/__pycache__
+**/.DS_Store
+.git
+data/
+demo_images/
+runs/
+mlops/
+app/mobile/
+app/web/dist/
+app/server/data/
+reports/thesis/
+reports/results_fitz3/preds/
+*.pt
+*.onnx

@@ -1,0 +1,13 @@
+# Phụ thuộc của server trong container (phiên bản khớp môi trường đã kiểm thử trên Mac).
+# torch / torchvision cài riêng từ kho CPU của PyTorch trong Dockerfile (container không dùng được GPU của Mac).
+timm==1.0.28
+huggingface_hub==1.27.0
+safetensors==0.8.0
+PyYAML==6.0.3
+fastapi==0.142.2
+starlette==1.7.0
+pydantic==2.13.5
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+pillow==12.3.0
+numpy==2.5.2

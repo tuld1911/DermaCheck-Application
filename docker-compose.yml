@@ -1,0 +1,43 @@
+# DermaCheck — đóng gói server (API + model + tài khoản/lịch sử + web) bằng Docker Compose.
+#
+#   docker compose up -d --build            # (hoặc: podman compose up -d --build) → http://localhost:8000
+#   docker compose --profile mlops up -d    # thêm MLflow UI → http://localhost:5001
+#   MODEL_VERSION=effnet-b0-b-v1 docker compose up -d   # chạy một phiên bản khác trong models/registry.json
+#
+# Yêu cầu: trọng số ở runs/<run>/best.pt (không nằm trong git) — server kiểm tra SHA-256 theo sổ đăng ký.
+# Container suy luận bằng CPU (Docker trên Mac không dùng được GPU Apple); muốn dùng MPS thì chạy app/run_server_mac.sh.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: app/server/Dockerfile
+    image: dermacheck-api:1.1.0
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      MODEL_VERSION: ${MODEL_VERSION:-}   # trống = bản "production" trong sổ đăng ký
+      ADMIN_USERS: ${ADMIN_USERS:-}       # tài khoản được xem /api/monitoring
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    volumes:
+      - ./runs:/srv/dermacheck/runs:ro       # trọng số model (chỉ đọc)
+      - ./models:/srv/dermacheck/models:ro   # sổ đăng ký → promote rồi restart, không cần build lại
+      - dermacheck-data:/data                # SQLite: tài khoản, lịch sử, nhật ký dự đoán
+    restart: unless-stopped
+
+  mlflow:
+    profiles: ["mlops"]
+    image: ghcr.io/mlflow/mlflow:${MLFLOW_VERSION:-v3.17.2}
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlops/mlflow.db
+      --artifacts-destination /mlops/artifacts
+      --allowed-hosts "localhost:*,127.0.0.1:*"
+    volumes:
+      - ./mlops:/mlops                       # do scripts/log_runs_mlflow.py ghi vào
+    ports:
+      - "5001:5000"
+    restart: unless-stopped
+
+volumes:
+  dermacheck-data:

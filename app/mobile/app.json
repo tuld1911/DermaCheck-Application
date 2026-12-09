@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "DermaCheck",
+    "slug": "dermacheck",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "extra": {
+      "apiUrl": "http://Tus-MacBook-Air.local:8000"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "edu.fpt.mse.dermacheck",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true,
+          "NSAllowsArbitraryLoads": true
+        },
+        "NSLocalNetworkUsageDescription": "DermaCheck cần truy cập mạng nội bộ để gửi ảnh tới máy chủ phân tích trong cùng mạng Wi-Fi."
+      },
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "edu.fpt.mse.dermacheck",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F0ED",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "DermaCheck cần truy cập thư viện ảnh để bạn chọn ảnh vùng da cần kiểm tra.",
+          "cameraPermission": "DermaCheck cần dùng camera để bạn chụp ảnh vùng da cần kiểm tra."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      "expo-router",
+      "expo-secure-store",
+      "expo-status-bar"
+    ],
+    "scheme": "dermacheck",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
